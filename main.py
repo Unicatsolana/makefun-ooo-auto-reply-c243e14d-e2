@@ -13,6 +13,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer only accepts 1-200 characters.
+    assert 1 <= len(LINE) <= 200, len(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
